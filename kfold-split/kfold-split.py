@@ -7,8 +7,7 @@ def kfold_split(N: int, k: int, shuffle: bool = True, seed: int = 0) -> list:
     # Write code here
     indices = np.arange(N)
     if shuffle:
-        rng = np.random.default_rng(seed)
-        rng.shuffle(indices)
+        rng = np.random.default_rng(seed).shuffle(indices)
     folds = np.array_split(indices,k)   
     result = []
     for val_idx in folds:
