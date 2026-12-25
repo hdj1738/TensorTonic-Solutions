@@ -10,4 +10,7 @@ def one_hot(y: list, num_classes=None) -> np.ndarray:
     k = num_classes if num_classes is not None else int(arr.max()) + 1
     print((n,k))
     zeros=np.zeros((n,k))
-    return np.eye(k)[arr]
+    for row, index in zip(zeros, arr):
+        # Set the position corresponding to the class label to 1
+        row[index] = 1
+    return zeros
